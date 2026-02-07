@@ -11,6 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	mcfgclientset "github.com/openshift/client-go/machineconfiguration/clientset/versioned"
+	mcfginformers "github.com/openshift/client-go/machineconfiguration/informers/externalversions"
 	quotaclientset "github.com/openshift/client-go/quota/clientset/versioned"
 	quotainformersv1 "github.com/openshift/client-go/quota/informers/externalversions"
 	"go.opentelemetry.io/collector/component"
@@ -51,21 +53,23 @@ type sharedInformer interface {
 }
 
 type resourceWatcher struct {
-	client              kubernetes.Interface
-	osQuotaClient       quotaclientset.Interface
-	informerFactories   []sharedInformer
-	metadataStore       *metadata.Store
-	logger              *zap.Logger
-	metadataConsumers   []metadataConsumer
-	initialTimeout      time.Duration
-	initialSyncDone     *atomic.Bool
-	initialSyncTimedOut *atomic.Bool
-	config              *Config
-	entityLogConsumer   consumer.Logs
+	client                kubernetes.Interface
+	osQuotaClient         quotaclientset.Interface
+	osMachineConfigClient mcfgclientset.Interface
+	informerFactories     []sharedInformer
+	metadataStore         *metadata.Store
+	logger                *zap.Logger
+	metadataConsumers     []metadataConsumer
+	initialTimeout        time.Duration
+	initialSyncDone       *atomic.Bool
+	initialSyncTimedOut   *atomic.Bool
+	config                *Config
+	entityLogConsumer     consumer.Logs
 
 	// For mocking.
-	makeClient               func(apiConf k8sconfig.APIConfig) (kubernetes.Interface, error)
-	makeOpenShiftQuotaClient func(apiConf k8sconfig.APIConfig) (quotaclientset.Interface, error)
+	makeClient                       func(apiConf k8sconfig.APIConfig) (kubernetes.Interface, error)
+	makeOpenShiftQuotaClient         func(apiConf k8sconfig.APIConfig) (quotaclientset.Interface, error)
+	makeOpenShiftMachineConfigClient func(apiConf k8sconfig.APIConfig) (mcfgclientset.Interface, error)
 }
 
 type metadataConsumer func(metadata []*experimentalmetricmetadata.MetadataUpdate) error
@@ -73,14 +77,15 @@ type metadataConsumer func(metadata []*experimentalmetricmetadata.MetadataUpdate
 // newResourceWatcher creates a Kubernetes resource watcher.
 func newResourceWatcher(set receiver.Settings, cfg *Config, metadataStore *metadata.Store) *resourceWatcher {
 	return &resourceWatcher{
-		logger:                   set.Logger,
-		metadataStore:            metadataStore,
-		initialSyncDone:          &atomic.Bool{},
-		initialSyncTimedOut:      &atomic.Bool{},
-		initialTimeout:           defaultInitialSyncTimeout,
-		config:                   cfg,
-		makeClient:               k8sconfig.MakeClient,
-		makeOpenShiftQuotaClient: k8sconfig.MakeOpenShiftQuotaClient,
+		logger:                           set.Logger,
+		metadataStore:                    metadataStore,
+		initialSyncDone:                  &atomic.Bool{},
+		initialSyncTimedOut:              &atomic.Bool{},
+		initialTimeout:                   defaultInitialSyncTimeout,
+		config:                           cfg,
+		makeClient:                       k8sconfig.MakeClient,
+		makeOpenShiftQuotaClient:         k8sconfig.MakeOpenShiftQuotaClient,
+		makeOpenShiftMachineConfigClient: k8sconfig.MakeOpenShiftMachineConfigClient,
 	}
 }
 
@@ -95,6 +100,11 @@ func (rw *resourceWatcher) initialize() error {
 		rw.osQuotaClient, err = rw.makeOpenShiftQuotaClient(rw.config.APIConfig)
 		if err != nil {
 			return fmt.Errorf("Failed to create OpenShift quota API client: %w", err)
+		}
+
+		rw.osMachineConfigClient, err = rw.makeOpenShiftMachineConfigClient(rw.config.APIConfig)
+		if err != nil {
+			return fmt.Errorf("Failed to create OpenShift MachineConfig API client: %w", err)
 		}
 	}
 
@@ -152,6 +162,13 @@ func (rw *resourceWatcher) prepareSharedInformerFactory() error {
 		rw.setupInformer(gvk.ClusterResourceQuota, metadata.ClusterWideInformerKey, quotaFactory.Quota().V1().ClusterResourceQuotas().Informer())
 		rw.informerFactories = append(rw.informerFactories, quotaFactory)
 	}
+
+	if rw.osMachineConfigClient != nil {
+		mcfgFactory := mcfginformers.NewSharedInformerFactory(rw.osMachineConfigClient, 0)
+		rw.setupInformer(gvk.MachineConfigPool, metadata.ClusterWideInformerKey, mcfgFactory.Machineconfiguration().V1().MachineConfigPools().Informer())
+		rw.informerFactories = append(rw.informerFactories, mcfgFactory)
+	}
+
 	for _, factory := range factories {
 		rw.informerFactories = append(rw.informerFactories, factory)
 	}

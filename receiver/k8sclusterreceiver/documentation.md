@@ -386,6 +386,46 @@ The usage for a particular resource with a configured limit.
 | ---- | ----------- | ------ | -------- |
 | resource | the name of the resource on which the quota is applied | Any Str | Recommended |
 
+### openshift.machineconfigpool.degraded_machine_count
+
+The number of machines in the machine config pool that are in a degraded state.
+
+| Unit | Metric Type | Value Type | Stability |
+| ---- | ----------- | ---------- | --------- |
+| 1 | Gauge | Int | Development |
+
+### openshift.machineconfigpool.machine_count
+
+The total number of machines in the machine config pool.
+
+| Unit | Metric Type | Value Type | Stability |
+| ---- | ----------- | ---------- | --------- |
+| 1 | Gauge | Int | Development |
+
+### openshift.machineconfigpool.ready_machine_count
+
+The number of machines in the machine config pool that are in a ready state.
+
+| Unit | Metric Type | Value Type | Stability |
+| ---- | ----------- | ---------- | --------- |
+| 1 | Gauge | Int | Development |
+
+### openshift.machineconfigpool.unavailable_machine_count
+
+The number of machines in the machine config pool that are in an unavailable state.
+
+| Unit | Metric Type | Value Type | Stability |
+| ---- | ----------- | ---------- | --------- |
+| 1 | Gauge | Int | Development |
+
+### openshift.machineconfigpool.updated_machine_count
+
+The number of machines in the machine config pool that have the updated machine config.
+
+| Unit | Metric Type | Value Type | Stability |
+| ---- | ----------- | ---------- | --------- |
+| 1 | Gauge | Int | Development |
+
 ## Optional Metrics
 
 The following metrics are not emitted by default. Each of them can be enabled by applying the following configuration:
@@ -488,5 +528,8 @@ Current status reason of the pod (1 - Evicted, 2 - NodeAffinity, 3 - NodeLost, 4
 | k8s.statefulset.uid | The k8s statefulset uid. | Any Str | true |
 | openshift.clusterquota.name | The k8s ClusterResourceQuota name. | Any Str | true |
 | openshift.clusterquota.uid | The k8s ClusterResourceQuota uid. | Any Str | true |
+| openshift.machineconfigpool.name | The name of the MachineConfigPool. | Any Str | true |
+| openshift.machineconfigpool.paused | Whether the MachineConfigPool is paused. | Any Bool | false |
+| openshift.machineconfigpool.uid | The UID of the MachineConfigPool. | Any Str | true |
 | os.description | The os description used by Kubernetes Node. | Any Str | false |
 | os.type | The os type used by Kubernetes Node. | Any Str | false |

@@ -247,6 +247,26 @@ func TestMetricsBuilder(t *testing.T) {
 			allMetricsCount++
 			mb.RecordOpenshiftClusterquotaUsedDataPoint(ts, 1, "resource-val")
 
+			defaultMetricsCount++
+			allMetricsCount++
+			mb.RecordOpenshiftMachineconfigpoolDegradedMachineCountDataPoint(ts, 1)
+
+			defaultMetricsCount++
+			allMetricsCount++
+			mb.RecordOpenshiftMachineconfigpoolMachineCountDataPoint(ts, 1)
+
+			defaultMetricsCount++
+			allMetricsCount++
+			mb.RecordOpenshiftMachineconfigpoolReadyMachineCountDataPoint(ts, 1)
+
+			defaultMetricsCount++
+			allMetricsCount++
+			mb.RecordOpenshiftMachineconfigpoolUnavailableMachineCountDataPoint(ts, 1)
+
+			defaultMetricsCount++
+			allMetricsCount++
+			mb.RecordOpenshiftMachineconfigpoolUpdatedMachineCountDataPoint(ts, 1)
+
 			rb := mb.NewResourceBuilder()
 			rb.SetContainerID("container.id-val")
 			rb.SetContainerImageName("container.image.name-val")
@@ -286,6 +306,9 @@ func TestMetricsBuilder(t *testing.T) {
 			rb.SetK8sStatefulsetUID("k8s.statefulset.uid-val")
 			rb.SetOpenshiftClusterquotaName("openshift.clusterquota.name-val")
 			rb.SetOpenshiftClusterquotaUID("openshift.clusterquota.uid-val")
+			rb.SetOpenshiftMachineconfigpoolName("openshift.machineconfigpool.name-val")
+			rb.SetOpenshiftMachineconfigpoolPaused(true)
+			rb.SetOpenshiftMachineconfigpoolUID("openshift.machineconfigpool.uid-val")
 			rb.SetOsDescription("os.description-val")
 			rb.SetOsType("os.type-val")
 			res := rb.Emit()
@@ -899,6 +922,66 @@ func TestMetricsBuilder(t *testing.T) {
 					attrVal, ok := dp.Attributes().Get("resource")
 					assert.True(t, ok)
 					assert.Equal(t, "resource-val", attrVal.Str())
+				case "openshift.machineconfigpool.degraded_machine_count":
+					assert.False(t, validatedMetrics["openshift.machineconfigpool.degraded_machine_count"], "Found a duplicate in the metrics slice: openshift.machineconfigpool.degraded_machine_count")
+					validatedMetrics["openshift.machineconfigpool.degraded_machine_count"] = true
+					assert.Equal(t, pmetric.MetricTypeGauge, ms.At(i).Type())
+					assert.Equal(t, 1, ms.At(i).Gauge().DataPoints().Len())
+					assert.Equal(t, "The number of machines in the machine config pool that are in a degraded state.", ms.At(i).Description())
+					assert.Equal(t, "1", ms.At(i).Unit())
+					dp := ms.At(i).Gauge().DataPoints().At(0)
+					assert.Equal(t, start, dp.StartTimestamp())
+					assert.Equal(t, ts, dp.Timestamp())
+					assert.Equal(t, pmetric.NumberDataPointValueTypeInt, dp.ValueType())
+					assert.Equal(t, int64(1), dp.IntValue())
+				case "openshift.machineconfigpool.machine_count":
+					assert.False(t, validatedMetrics["openshift.machineconfigpool.machine_count"], "Found a duplicate in the metrics slice: openshift.machineconfigpool.machine_count")
+					validatedMetrics["openshift.machineconfigpool.machine_count"] = true
+					assert.Equal(t, pmetric.MetricTypeGauge, ms.At(i).Type())
+					assert.Equal(t, 1, ms.At(i).Gauge().DataPoints().Len())
+					assert.Equal(t, "The total number of machines in the machine config pool.", ms.At(i).Description())
+					assert.Equal(t, "1", ms.At(i).Unit())
+					dp := ms.At(i).Gauge().DataPoints().At(0)
+					assert.Equal(t, start, dp.StartTimestamp())
+					assert.Equal(t, ts, dp.Timestamp())
+					assert.Equal(t, pmetric.NumberDataPointValueTypeInt, dp.ValueType())
+					assert.Equal(t, int64(1), dp.IntValue())
+				case "openshift.machineconfigpool.ready_machine_count":
+					assert.False(t, validatedMetrics["openshift.machineconfigpool.ready_machine_count"], "Found a duplicate in the metrics slice: openshift.machineconfigpool.ready_machine_count")
+					validatedMetrics["openshift.machineconfigpool.ready_machine_count"] = true
+					assert.Equal(t, pmetric.MetricTypeGauge, ms.At(i).Type())
+					assert.Equal(t, 1, ms.At(i).Gauge().DataPoints().Len())
+					assert.Equal(t, "The number of machines in the machine config pool that are in a ready state.", ms.At(i).Description())
+					assert.Equal(t, "1", ms.At(i).Unit())
+					dp := ms.At(i).Gauge().DataPoints().At(0)
+					assert.Equal(t, start, dp.StartTimestamp())
+					assert.Equal(t, ts, dp.Timestamp())
+					assert.Equal(t, pmetric.NumberDataPointValueTypeInt, dp.ValueType())
+					assert.Equal(t, int64(1), dp.IntValue())
+				case "openshift.machineconfigpool.unavailable_machine_count":
+					assert.False(t, validatedMetrics["openshift.machineconfigpool.unavailable_machine_count"], "Found a duplicate in the metrics slice: openshift.machineconfigpool.unavailable_machine_count")
+					validatedMetrics["openshift.machineconfigpool.unavailable_machine_count"] = true
+					assert.Equal(t, pmetric.MetricTypeGauge, ms.At(i).Type())
+					assert.Equal(t, 1, ms.At(i).Gauge().DataPoints().Len())
+					assert.Equal(t, "The number of machines in the machine config pool that are in an unavailable state.", ms.At(i).Description())
+					assert.Equal(t, "1", ms.At(i).Unit())
+					dp := ms.At(i).Gauge().DataPoints().At(0)
+					assert.Equal(t, start, dp.StartTimestamp())
+					assert.Equal(t, ts, dp.Timestamp())
+					assert.Equal(t, pmetric.NumberDataPointValueTypeInt, dp.ValueType())
+					assert.Equal(t, int64(1), dp.IntValue())
+				case "openshift.machineconfigpool.updated_machine_count":
+					assert.False(t, validatedMetrics["openshift.machineconfigpool.updated_machine_count"], "Found a duplicate in the metrics slice: openshift.machineconfigpool.updated_machine_count")
+					validatedMetrics["openshift.machineconfigpool.updated_machine_count"] = true
+					assert.Equal(t, pmetric.MetricTypeGauge, ms.At(i).Type())
+					assert.Equal(t, 1, ms.At(i).Gauge().DataPoints().Len())
+					assert.Equal(t, "The number of machines in the machine config pool that have the updated machine config.", ms.At(i).Description())
+					assert.Equal(t, "1", ms.At(i).Unit())
+					dp := ms.At(i).Gauge().DataPoints().At(0)
+					assert.Equal(t, start, dp.StartTimestamp())
+					assert.Equal(t, ts, dp.Timestamp())
+					assert.Equal(t, pmetric.NumberDataPointValueTypeInt, dp.ValueType())
+					assert.Equal(t, int64(1), dp.IntValue())
 				}
 			}
 		})

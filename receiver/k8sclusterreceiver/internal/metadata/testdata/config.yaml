@@ -93,6 +93,16 @@ all_set:
       enabled: true
     openshift.clusterquota.used:
       enabled: true
+    openshift.machineconfigpool.degraded_machine_count:
+      enabled: true
+    openshift.machineconfigpool.machine_count:
+      enabled: true
+    openshift.machineconfigpool.ready_machine_count:
+      enabled: true
+    openshift.machineconfigpool.unavailable_machine_count:
+      enabled: true
+    openshift.machineconfigpool.updated_machine_count:
+      enabled: true
   resource_attributes:
     container.id:
       enabled: true
@@ -169,6 +179,12 @@ all_set:
     openshift.clusterquota.name:
       enabled: true
     openshift.clusterquota.uid:
+      enabled: true
+    openshift.machineconfigpool.name:
+      enabled: true
+    openshift.machineconfigpool.paused:
+      enabled: true
+    openshift.machineconfigpool.uid:
       enabled: true
     os.description:
       enabled: true
@@ -268,6 +284,16 @@ none_set:
       enabled: false
     openshift.clusterquota.used:
       enabled: false
+    openshift.machineconfigpool.degraded_machine_count:
+      enabled: false
+    openshift.machineconfigpool.machine_count:
+      enabled: false
+    openshift.machineconfigpool.ready_machine_count:
+      enabled: false
+    openshift.machineconfigpool.unavailable_machine_count:
+      enabled: false
+    openshift.machineconfigpool.updated_machine_count:
+      enabled: false
   resource_attributes:
     container.id:
       enabled: false
@@ -344,6 +370,12 @@ none_set:
     openshift.clusterquota.name:
       enabled: false
     openshift.clusterquota.uid:
+      enabled: false
+    openshift.machineconfigpool.name:
+      enabled: false
+    openshift.machineconfigpool.paused:
+      enabled: false
+    openshift.machineconfigpool.uid:
       enabled: false
     os.description:
       enabled: false
@@ -500,6 +532,18 @@ filter_set_include:
       metrics_include:
         - regexp: ".*"
     openshift.clusterquota.uid:
+      enabled: true
+      metrics_include:
+        - regexp: ".*"
+    openshift.machineconfigpool.name:
+      enabled: true
+      metrics_include:
+        - regexp: ".*"
+    openshift.machineconfigpool.paused:
+      enabled: true
+      metrics_include:
+        - regexp: ".*"
+    openshift.machineconfigpool.uid:
       enabled: true
       metrics_include:
         - regexp: ".*"
@@ -665,6 +709,18 @@ filter_set_exclude:
       enabled: true
       metrics_exclude:
         - strict: "openshift.clusterquota.uid-val"
+    openshift.machineconfigpool.name:
+      enabled: true
+      metrics_exclude:
+        - strict: "openshift.machineconfigpool.name-val"
+    openshift.machineconfigpool.paused:
+      enabled: true
+      metrics_exclude:
+        - regexp: ".*"
+    openshift.machineconfigpool.uid:
+      enabled: true
+      metrics_exclude:
+        - strict: "openshift.machineconfigpool.uid-val"
     os.description:
       enabled: true
       metrics_exclude:

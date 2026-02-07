@@ -12,6 +12,7 @@ import (
 	"os"
 	"time"
 
+	mcfgclientset "github.com/openshift/client-go/machineconfiguration/clientset/versioned"
 	quotaclientset "github.com/openshift/client-go/quota/clientset/versioned"
 	api_v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -181,6 +182,26 @@ func MakeOpenShiftQuotaClient(apiConf APIConfig) (quotaclientset.Interface, erro
 	}
 
 	client, err := quotaclientset.NewForConfig(authConf)
+	if err != nil {
+		return nil, err
+	}
+
+	return client, nil
+}
+
+// MakeOpenShiftMachineConfigClient can take configuration if needed for other types of auth
+// and return an OpenShift MachineConfiguration API client
+func MakeOpenShiftMachineConfigClient(apiConf APIConfig) (mcfgclientset.Interface, error) {
+	if err := apiConf.Validate(); err != nil {
+		return nil, err
+	}
+
+	authConf, err := CreateRestConfig(apiConf)
+	if err != nil {
+		return nil, err
+	}
+
+	client, err := mcfgclientset.NewForConfig(authConf)
 	if err != nil {
 		return nil, err
 	}

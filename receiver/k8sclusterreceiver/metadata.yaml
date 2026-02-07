@@ -202,6 +202,21 @@ resource_attributes:
     type: string
     enabled: true
 
+  openshift.machineconfigpool.name:
+    description: The name of the MachineConfigPool.
+    type: string
+    enabled: true
+
+  openshift.machineconfigpool.paused:
+    description: Whether the MachineConfigPool is paused.
+    type: bool
+    enabled: false
+
+  openshift.machineconfigpool.uid:
+    description: The UID of the MachineConfigPool.
+    type: string
+    enabled: true
+
   os.description:
     description: The os description used by Kubernetes Node.
     type: string
@@ -659,6 +674,51 @@ metrics:
       value_type: int
     attributes:
       - resource
+
+  openshift.machineconfigpool.degraded_machine_count:
+    enabled: true
+    description: The number of machines in the machine config pool that are in a degraded state.
+    unit: "1"
+    stability:
+      level: development
+    gauge:
+      value_type: int
+
+  openshift.machineconfigpool.machine_count:
+    enabled: true
+    description: The total number of machines in the machine config pool.
+    unit: "1"
+    stability:
+      level: development
+    gauge:
+      value_type: int
+
+  openshift.machineconfigpool.ready_machine_count:
+    enabled: true
+    description: The number of machines in the machine config pool that are in a ready state.
+    unit: "1"
+    stability:
+      level: development
+    gauge:
+      value_type: int
+
+  openshift.machineconfigpool.unavailable_machine_count:
+    enabled: true
+    description: The number of machines in the machine config pool that are in an unavailable state.
+    unit: "1"
+    stability:
+      level: development
+    gauge:
+      value_type: int
+
+  openshift.machineconfigpool.updated_machine_count:
+    enabled: true
+    description: The number of machines in the machine config pool that have the updated machine config.
+    unit: "1"
+    stability:
+      level: development
+    gauge:
+      value_type: int
 
 tests:
   config:

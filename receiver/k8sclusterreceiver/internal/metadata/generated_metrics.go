@@ -236,55 +236,75 @@ var MetricsInfo = metricsInfo{
 	OpenshiftClusterquotaUsed: metricInfo{
 		Name: "openshift.clusterquota.used",
 	},
+	OpenshiftMachineconfigpoolDegradedMachineCount: metricInfo{
+		Name: "openshift.machineconfigpool.degraded_machine_count",
+	},
+	OpenshiftMachineconfigpoolMachineCount: metricInfo{
+		Name: "openshift.machineconfigpool.machine_count",
+	},
+	OpenshiftMachineconfigpoolReadyMachineCount: metricInfo{
+		Name: "openshift.machineconfigpool.ready_machine_count",
+	},
+	OpenshiftMachineconfigpoolUnavailableMachineCount: metricInfo{
+		Name: "openshift.machineconfigpool.unavailable_machine_count",
+	},
+	OpenshiftMachineconfigpoolUpdatedMachineCount: metricInfo{
+		Name: "openshift.machineconfigpool.updated_machine_count",
+	},
 }
 
 type metricsInfo struct {
-	K8sContainerCPULimit                metricInfo
-	K8sContainerCPURequest              metricInfo
-	K8sContainerEphemeralstorageLimit   metricInfo
-	K8sContainerEphemeralstorageRequest metricInfo
-	K8sContainerMemoryLimit             metricInfo
-	K8sContainerMemoryRequest           metricInfo
-	K8sContainerReady                   metricInfo
-	K8sContainerRestarts                metricInfo
-	K8sContainerStatusReason            metricInfo
-	K8sContainerStatusState             metricInfo
-	K8sContainerStorageLimit            metricInfo
-	K8sContainerStorageRequest          metricInfo
-	K8sCronjobActiveJobs                metricInfo
-	K8sDaemonsetCurrentScheduledNodes   metricInfo
-	K8sDaemonsetDesiredScheduledNodes   metricInfo
-	K8sDaemonsetMisscheduledNodes       metricInfo
-	K8sDaemonsetReadyNodes              metricInfo
-	K8sDeploymentAvailable              metricInfo
-	K8sDeploymentDesired                metricInfo
-	K8sHpaCurrentReplicas               metricInfo
-	K8sHpaDesiredReplicas               metricInfo
-	K8sHpaMaxReplicas                   metricInfo
-	K8sHpaMinReplicas                   metricInfo
-	K8sJobActivePods                    metricInfo
-	K8sJobDesiredSuccessfulPods         metricInfo
-	K8sJobFailedPods                    metricInfo
-	K8sJobMaxParallelPods               metricInfo
-	K8sJobSuccessfulPods                metricInfo
-	K8sNamespacePhase                   metricInfo
-	K8sNodeCondition                    metricInfo
-	K8sPodPhase                         metricInfo
-	K8sPodStatusReason                  metricInfo
-	K8sReplicasetAvailable              metricInfo
-	K8sReplicasetDesired                metricInfo
-	K8sReplicationControllerAvailable   metricInfo
-	K8sReplicationControllerDesired     metricInfo
-	K8sResourceQuotaHardLimit           metricInfo
-	K8sResourceQuotaUsed                metricInfo
-	K8sStatefulsetCurrentPods           metricInfo
-	K8sStatefulsetDesiredPods           metricInfo
-	K8sStatefulsetReadyPods             metricInfo
-	K8sStatefulsetUpdatedPods           metricInfo
-	OpenshiftAppliedclusterquotaLimit   metricInfo
-	OpenshiftAppliedclusterquotaUsed    metricInfo
-	OpenshiftClusterquotaLimit          metricInfo
-	OpenshiftClusterquotaUsed           metricInfo
+	K8sContainerCPULimit                              metricInfo
+	K8sContainerCPURequest                            metricInfo
+	K8sContainerEphemeralstorageLimit                 metricInfo
+	K8sContainerEphemeralstorageRequest               metricInfo
+	K8sContainerMemoryLimit                           metricInfo
+	K8sContainerMemoryRequest                         metricInfo
+	K8sContainerReady                                 metricInfo
+	K8sContainerRestarts                              metricInfo
+	K8sContainerStatusReason                          metricInfo
+	K8sContainerStatusState                           metricInfo
+	K8sContainerStorageLimit                          metricInfo
+	K8sContainerStorageRequest                        metricInfo
+	K8sCronjobActiveJobs                              metricInfo
+	K8sDaemonsetCurrentScheduledNodes                 metricInfo
+	K8sDaemonsetDesiredScheduledNodes                 metricInfo
+	K8sDaemonsetMisscheduledNodes                     metricInfo
+	K8sDaemonsetReadyNodes                            metricInfo
+	K8sDeploymentAvailable                            metricInfo
+	K8sDeploymentDesired                              metricInfo
+	K8sHpaCurrentReplicas                             metricInfo
+	K8sHpaDesiredReplicas                             metricInfo
+	K8sHpaMaxReplicas                                 metricInfo
+	K8sHpaMinReplicas                                 metricInfo
+	K8sJobActivePods                                  metricInfo
+	K8sJobDesiredSuccessfulPods                       metricInfo
+	K8sJobFailedPods                                  metricInfo
+	K8sJobMaxParallelPods                             metricInfo
+	K8sJobSuccessfulPods                              metricInfo
+	K8sNamespacePhase                                 metricInfo
+	K8sNodeCondition                                  metricInfo
+	K8sPodPhase                                       metricInfo
+	K8sPodStatusReason                                metricInfo
+	K8sReplicasetAvailable                            metricInfo
+	K8sReplicasetDesired                              metricInfo
+	K8sReplicationControllerAvailable                 metricInfo
+	K8sReplicationControllerDesired                   metricInfo
+	K8sResourceQuotaHardLimit                         metricInfo
+	K8sResourceQuotaUsed                              metricInfo
+	K8sStatefulsetCurrentPods                         metricInfo
+	K8sStatefulsetDesiredPods                         metricInfo
+	K8sStatefulsetReadyPods                           metricInfo
+	K8sStatefulsetUpdatedPods                         metricInfo
+	OpenshiftAppliedclusterquotaLimit                 metricInfo
+	OpenshiftAppliedclusterquotaUsed                  metricInfo
+	OpenshiftClusterquotaLimit                        metricInfo
+	OpenshiftClusterquotaUsed                         metricInfo
+	OpenshiftMachineconfigpoolDegradedMachineCount    metricInfo
+	OpenshiftMachineconfigpoolMachineCount            metricInfo
+	OpenshiftMachineconfigpoolReadyMachineCount       metricInfo
+	OpenshiftMachineconfigpoolUnavailableMachineCount metricInfo
+	OpenshiftMachineconfigpoolUpdatedMachineCount     metricInfo
 }
 
 type metricInfo struct {
@@ -2615,62 +2635,317 @@ func newMetricOpenshiftClusterquotaUsed(cfg MetricConfig) metricOpenshiftCluster
 	return m
 }
 
+type metricOpenshiftMachineconfigpoolDegradedMachineCount struct {
+	data     pmetric.Metric // data buffer for generated metric.
+	config   MetricConfig   // metric config provided by user.
+	capacity int            // max observed number of data points added to the metric.
+}
+
+// init fills openshift.machineconfigpool.degraded_machine_count metric with initial data.
+func (m *metricOpenshiftMachineconfigpoolDegradedMachineCount) init() {
+	m.data.SetName("openshift.machineconfigpool.degraded_machine_count")
+	m.data.SetDescription("The number of machines in the machine config pool that are in a degraded state.")
+	m.data.SetUnit("1")
+	m.data.SetEmptyGauge()
+}
+
+func (m *metricOpenshiftMachineconfigpoolDegradedMachineCount) recordDataPoint(start pcommon.Timestamp, ts pcommon.Timestamp, val int64) {
+	if !m.config.Enabled {
+		return
+	}
+	dp := m.data.Gauge().DataPoints().AppendEmpty()
+	dp.SetStartTimestamp(start)
+	dp.SetTimestamp(ts)
+	dp.SetIntValue(val)
+}
+
+// updateCapacity saves max length of data point slices that will be used for the slice capacity.
+func (m *metricOpenshiftMachineconfigpoolDegradedMachineCount) updateCapacity() {
+	if m.data.Gauge().DataPoints().Len() > m.capacity {
+		m.capacity = m.data.Gauge().DataPoints().Len()
+	}
+}
+
+// emit appends recorded metric data to a metrics slice and prepares it for recording another set of data points.
+func (m *metricOpenshiftMachineconfigpoolDegradedMachineCount) emit(metrics pmetric.MetricSlice) {
+	if m.config.Enabled && m.data.Gauge().DataPoints().Len() > 0 {
+		m.updateCapacity()
+		m.data.MoveTo(metrics.AppendEmpty())
+		m.init()
+	}
+}
+
+func newMetricOpenshiftMachineconfigpoolDegradedMachineCount(cfg MetricConfig) metricOpenshiftMachineconfigpoolDegradedMachineCount {
+	m := metricOpenshiftMachineconfigpoolDegradedMachineCount{config: cfg}
+
+	if cfg.Enabled {
+		m.data = pmetric.NewMetric()
+		m.init()
+	}
+	return m
+}
+
+type metricOpenshiftMachineconfigpoolMachineCount struct {
+	data     pmetric.Metric // data buffer for generated metric.
+	config   MetricConfig   // metric config provided by user.
+	capacity int            // max observed number of data points added to the metric.
+}
+
+// init fills openshift.machineconfigpool.machine_count metric with initial data.
+func (m *metricOpenshiftMachineconfigpoolMachineCount) init() {
+	m.data.SetName("openshift.machineconfigpool.machine_count")
+	m.data.SetDescription("The total number of machines in the machine config pool.")
+	m.data.SetUnit("1")
+	m.data.SetEmptyGauge()
+}
+
+func (m *metricOpenshiftMachineconfigpoolMachineCount) recordDataPoint(start pcommon.Timestamp, ts pcommon.Timestamp, val int64) {
+	if !m.config.Enabled {
+		return
+	}
+	dp := m.data.Gauge().DataPoints().AppendEmpty()
+	dp.SetStartTimestamp(start)
+	dp.SetTimestamp(ts)
+	dp.SetIntValue(val)
+}
+
+// updateCapacity saves max length of data point slices that will be used for the slice capacity.
+func (m *metricOpenshiftMachineconfigpoolMachineCount) updateCapacity() {
+	if m.data.Gauge().DataPoints().Len() > m.capacity {
+		m.capacity = m.data.Gauge().DataPoints().Len()
+	}
+}
+
+// emit appends recorded metric data to a metrics slice and prepares it for recording another set of data points.
+func (m *metricOpenshiftMachineconfigpoolMachineCount) emit(metrics pmetric.MetricSlice) {
+	if m.config.Enabled && m.data.Gauge().DataPoints().Len() > 0 {
+		m.updateCapacity()
+		m.data.MoveTo(metrics.AppendEmpty())
+		m.init()
+	}
+}
+
+func newMetricOpenshiftMachineconfigpoolMachineCount(cfg MetricConfig) metricOpenshiftMachineconfigpoolMachineCount {
+	m := metricOpenshiftMachineconfigpoolMachineCount{config: cfg}
+
+	if cfg.Enabled {
+		m.data = pmetric.NewMetric()
+		m.init()
+	}
+	return m
+}
+
+type metricOpenshiftMachineconfigpoolReadyMachineCount struct {
+	data     pmetric.Metric // data buffer for generated metric.
+	config   MetricConfig   // metric config provided by user.
+	capacity int            // max observed number of data points added to the metric.
+}
+
+// init fills openshift.machineconfigpool.ready_machine_count metric with initial data.
+func (m *metricOpenshiftMachineconfigpoolReadyMachineCount) init() {
+	m.data.SetName("openshift.machineconfigpool.ready_machine_count")
+	m.data.SetDescription("The number of machines in the machine config pool that are in a ready state.")
+	m.data.SetUnit("1")
+	m.data.SetEmptyGauge()
+}
+
+func (m *metricOpenshiftMachineconfigpoolReadyMachineCount) recordDataPoint(start pcommon.Timestamp, ts pcommon.Timestamp, val int64) {
+	if !m.config.Enabled {
+		return
+	}
+	dp := m.data.Gauge().DataPoints().AppendEmpty()
+	dp.SetStartTimestamp(start)
+	dp.SetTimestamp(ts)
+	dp.SetIntValue(val)
+}
+
+// updateCapacity saves max length of data point slices that will be used for the slice capacity.
+func (m *metricOpenshiftMachineconfigpoolReadyMachineCount) updateCapacity() {
+	if m.data.Gauge().DataPoints().Len() > m.capacity {
+		m.capacity = m.data.Gauge().DataPoints().Len()
+	}
+}
+
+// emit appends recorded metric data to a metrics slice and prepares it for recording another set of data points.
+func (m *metricOpenshiftMachineconfigpoolReadyMachineCount) emit(metrics pmetric.MetricSlice) {
+	if m.config.Enabled && m.data.Gauge().DataPoints().Len() > 0 {
+		m.updateCapacity()
+		m.data.MoveTo(metrics.AppendEmpty())
+		m.init()
+	}
+}
+
+func newMetricOpenshiftMachineconfigpoolReadyMachineCount(cfg MetricConfig) metricOpenshiftMachineconfigpoolReadyMachineCount {
+	m := metricOpenshiftMachineconfigpoolReadyMachineCount{config: cfg}
+
+	if cfg.Enabled {
+		m.data = pmetric.NewMetric()
+		m.init()
+	}
+	return m
+}
+
+type metricOpenshiftMachineconfigpoolUnavailableMachineCount struct {
+	data     pmetric.Metric // data buffer for generated metric.
+	config   MetricConfig   // metric config provided by user.
+	capacity int            // max observed number of data points added to the metric.
+}
+
+// init fills openshift.machineconfigpool.unavailable_machine_count metric with initial data.
+func (m *metricOpenshiftMachineconfigpoolUnavailableMachineCount) init() {
+	m.data.SetName("openshift.machineconfigpool.unavailable_machine_count")
+	m.data.SetDescription("The number of machines in the machine config pool that are in an unavailable state.")
+	m.data.SetUnit("1")
+	m.data.SetEmptyGauge()
+}
+
+func (m *metricOpenshiftMachineconfigpoolUnavailableMachineCount) recordDataPoint(start pcommon.Timestamp, ts pcommon.Timestamp, val int64) {
+	if !m.config.Enabled {
+		return
+	}
+	dp := m.data.Gauge().DataPoints().AppendEmpty()
+	dp.SetStartTimestamp(start)
+	dp.SetTimestamp(ts)
+	dp.SetIntValue(val)
+}
+
+// updateCapacity saves max length of data point slices that will be used for the slice capacity.
+func (m *metricOpenshiftMachineconfigpoolUnavailableMachineCount) updateCapacity() {
+	if m.data.Gauge().DataPoints().Len() > m.capacity {
+		m.capacity = m.data.Gauge().DataPoints().Len()
+	}
+}
+
+// emit appends recorded metric data to a metrics slice and prepares it for recording another set of data points.
+func (m *metricOpenshiftMachineconfigpoolUnavailableMachineCount) emit(metrics pmetric.MetricSlice) {
+	if m.config.Enabled && m.data.Gauge().DataPoints().Len() > 0 {
+		m.updateCapacity()
+		m.data.MoveTo(metrics.AppendEmpty())
+		m.init()
+	}
+}
+
+func newMetricOpenshiftMachineconfigpoolUnavailableMachineCount(cfg MetricConfig) metricOpenshiftMachineconfigpoolUnavailableMachineCount {
+	m := metricOpenshiftMachineconfigpoolUnavailableMachineCount{config: cfg}
+
+	if cfg.Enabled {
+		m.data = pmetric.NewMetric()
+		m.init()
+	}
+	return m
+}
+
+type metricOpenshiftMachineconfigpoolUpdatedMachineCount struct {
+	data     pmetric.Metric // data buffer for generated metric.
+	config   MetricConfig   // metric config provided by user.
+	capacity int            // max observed number of data points added to the metric.
+}
+
+// init fills openshift.machineconfigpool.updated_machine_count metric with initial data.
+func (m *metricOpenshiftMachineconfigpoolUpdatedMachineCount) init() {
+	m.data.SetName("openshift.machineconfigpool.updated_machine_count")
+	m.data.SetDescription("The number of machines in the machine config pool that have the updated machine config.")
+	m.data.SetUnit("1")
+	m.data.SetEmptyGauge()
+}
+
+func (m *metricOpenshiftMachineconfigpoolUpdatedMachineCount) recordDataPoint(start pcommon.Timestamp, ts pcommon.Timestamp, val int64) {
+	if !m.config.Enabled {
+		return
+	}
+	dp := m.data.Gauge().DataPoints().AppendEmpty()
+	dp.SetStartTimestamp(start)
+	dp.SetTimestamp(ts)
+	dp.SetIntValue(val)
+}
+
+// updateCapacity saves max length of data point slices that will be used for the slice capacity.
+func (m *metricOpenshiftMachineconfigpoolUpdatedMachineCount) updateCapacity() {
+	if m.data.Gauge().DataPoints().Len() > m.capacity {
+		m.capacity = m.data.Gauge().DataPoints().Len()
+	}
+}
+
+// emit appends recorded metric data to a metrics slice and prepares it for recording another set of data points.
+func (m *metricOpenshiftMachineconfigpoolUpdatedMachineCount) emit(metrics pmetric.MetricSlice) {
+	if m.config.Enabled && m.data.Gauge().DataPoints().Len() > 0 {
+		m.updateCapacity()
+		m.data.MoveTo(metrics.AppendEmpty())
+		m.init()
+	}
+}
+
+func newMetricOpenshiftMachineconfigpoolUpdatedMachineCount(cfg MetricConfig) metricOpenshiftMachineconfigpoolUpdatedMachineCount {
+	m := metricOpenshiftMachineconfigpoolUpdatedMachineCount{config: cfg}
+
+	if cfg.Enabled {
+		m.data = pmetric.NewMetric()
+		m.init()
+	}
+	return m
+}
+
 // MetricsBuilder provides an interface for scrapers to report metrics while taking care of all the transformations
 // required to produce metric representation defined in metadata and user config.
 type MetricsBuilder struct {
-	config                                    MetricsBuilderConfig // config of the metrics builder.
-	startTime                                 pcommon.Timestamp    // start time that will be applied to all recorded data points.
-	metricsCapacity                           int                  // maximum observed number of metrics per resource.
-	metricsBuffer                             pmetric.Metrics      // accumulates metrics data before emitting.
-	buildInfo                                 component.BuildInfo  // contains version information.
-	resourceAttributeIncludeFilter            map[string]filter.Filter
-	resourceAttributeExcludeFilter            map[string]filter.Filter
-	metricK8sContainerCPULimit                metricK8sContainerCPULimit
-	metricK8sContainerCPURequest              metricK8sContainerCPURequest
-	metricK8sContainerEphemeralstorageLimit   metricK8sContainerEphemeralstorageLimit
-	metricK8sContainerEphemeralstorageRequest metricK8sContainerEphemeralstorageRequest
-	metricK8sContainerMemoryLimit             metricK8sContainerMemoryLimit
-	metricK8sContainerMemoryRequest           metricK8sContainerMemoryRequest
-	metricK8sContainerReady                   metricK8sContainerReady
-	metricK8sContainerRestarts                metricK8sContainerRestarts
-	metricK8sContainerStatusReason            metricK8sContainerStatusReason
-	metricK8sContainerStatusState             metricK8sContainerStatusState
-	metricK8sContainerStorageLimit            metricK8sContainerStorageLimit
-	metricK8sContainerStorageRequest          metricK8sContainerStorageRequest
-	metricK8sCronjobActiveJobs                metricK8sCronjobActiveJobs
-	metricK8sDaemonsetCurrentScheduledNodes   metricK8sDaemonsetCurrentScheduledNodes
-	metricK8sDaemonsetDesiredScheduledNodes   metricK8sDaemonsetDesiredScheduledNodes
-	metricK8sDaemonsetMisscheduledNodes       metricK8sDaemonsetMisscheduledNodes
-	metricK8sDaemonsetReadyNodes              metricK8sDaemonsetReadyNodes
-	metricK8sDeploymentAvailable              metricK8sDeploymentAvailable
-	metricK8sDeploymentDesired                metricK8sDeploymentDesired
-	metricK8sHpaCurrentReplicas               metricK8sHpaCurrentReplicas
-	metricK8sHpaDesiredReplicas               metricK8sHpaDesiredReplicas
-	metricK8sHpaMaxReplicas                   metricK8sHpaMaxReplicas
-	metricK8sHpaMinReplicas                   metricK8sHpaMinReplicas
-	metricK8sJobActivePods                    metricK8sJobActivePods
-	metricK8sJobDesiredSuccessfulPods         metricK8sJobDesiredSuccessfulPods
-	metricK8sJobFailedPods                    metricK8sJobFailedPods
-	metricK8sJobMaxParallelPods               metricK8sJobMaxParallelPods
-	metricK8sJobSuccessfulPods                metricK8sJobSuccessfulPods
-	metricK8sNamespacePhase                   metricK8sNamespacePhase
-	metricK8sNodeCondition                    metricK8sNodeCondition
-	metricK8sPodPhase                         metricK8sPodPhase
-	metricK8sPodStatusReason                  metricK8sPodStatusReason
-	metricK8sReplicasetAvailable              metricK8sReplicasetAvailable
-	metricK8sReplicasetDesired                metricK8sReplicasetDesired
-	metricK8sReplicationControllerAvailable   metricK8sReplicationControllerAvailable
-	metricK8sReplicationControllerDesired     metricK8sReplicationControllerDesired
-	metricK8sResourceQuotaHardLimit           metricK8sResourceQuotaHardLimit
-	metricK8sResourceQuotaUsed                metricK8sResourceQuotaUsed
-	metricK8sStatefulsetCurrentPods           metricK8sStatefulsetCurrentPods
-	metricK8sStatefulsetDesiredPods           metricK8sStatefulsetDesiredPods
-	metricK8sStatefulsetReadyPods             metricK8sStatefulsetReadyPods
-	metricK8sStatefulsetUpdatedPods           metricK8sStatefulsetUpdatedPods
-	metricOpenshiftAppliedclusterquotaLimit   metricOpenshiftAppliedclusterquotaLimit
-	metricOpenshiftAppliedclusterquotaUsed    metricOpenshiftAppliedclusterquotaUsed
-	metricOpenshiftClusterquotaLimit          metricOpenshiftClusterquotaLimit
-	metricOpenshiftClusterquotaUsed           metricOpenshiftClusterquotaUsed
+	config                                                  MetricsBuilderConfig // config of the metrics builder.
+	startTime                                               pcommon.Timestamp    // start time that will be applied to all recorded data points.
+	metricsCapacity                                         int                  // maximum observed number of metrics per resource.
+	metricsBuffer                                           pmetric.Metrics      // accumulates metrics data before emitting.
+	buildInfo                                               component.BuildInfo  // contains version information.
+	resourceAttributeIncludeFilter                          map[string]filter.Filter
+	resourceAttributeExcludeFilter                          map[string]filter.Filter
+	metricK8sContainerCPULimit                              metricK8sContainerCPULimit
+	metricK8sContainerCPURequest                            metricK8sContainerCPURequest
+	metricK8sContainerEphemeralstorageLimit                 metricK8sContainerEphemeralstorageLimit
+	metricK8sContainerEphemeralstorageRequest               metricK8sContainerEphemeralstorageRequest
+	metricK8sContainerMemoryLimit                           metricK8sContainerMemoryLimit
+	metricK8sContainerMemoryRequest                         metricK8sContainerMemoryRequest
+	metricK8sContainerReady                                 metricK8sContainerReady
+	metricK8sContainerRestarts                              metricK8sContainerRestarts
+	metricK8sContainerStatusReason                          metricK8sContainerStatusReason
+	metricK8sContainerStatusState                           metricK8sContainerStatusState
+	metricK8sContainerStorageLimit                          metricK8sContainerStorageLimit
+	metricK8sContainerStorageRequest                        metricK8sContainerStorageRequest
+	metricK8sCronjobActiveJobs                              metricK8sCronjobActiveJobs
+	metricK8sDaemonsetCurrentScheduledNodes                 metricK8sDaemonsetCurrentScheduledNodes
+	metricK8sDaemonsetDesiredScheduledNodes                 metricK8sDaemonsetDesiredScheduledNodes
+	metricK8sDaemonsetMisscheduledNodes                     metricK8sDaemonsetMisscheduledNodes
+	metricK8sDaemonsetReadyNodes                            metricK8sDaemonsetReadyNodes
+	metricK8sDeploymentAvailable                            metricK8sDeploymentAvailable
+	metricK8sDeploymentDesired                              metricK8sDeploymentDesired
+	metricK8sHpaCurrentReplicas                             metricK8sHpaCurrentReplicas
+	metricK8sHpaDesiredReplicas                             metricK8sHpaDesiredReplicas
+	metricK8sHpaMaxReplicas                                 metricK8sHpaMaxReplicas
+	metricK8sHpaMinReplicas                                 metricK8sHpaMinReplicas
+	metricK8sJobActivePods                                  metricK8sJobActivePods
+	metricK8sJobDesiredSuccessfulPods                       metricK8sJobDesiredSuccessfulPods
+	metricK8sJobFailedPods                                  metricK8sJobFailedPods
+	metricK8sJobMaxParallelPods                             metricK8sJobMaxParallelPods
+	metricK8sJobSuccessfulPods                              metricK8sJobSuccessfulPods
+	metricK8sNamespacePhase                                 metricK8sNamespacePhase
+	metricK8sNodeCondition                                  metricK8sNodeCondition
+	metricK8sPodPhase                                       metricK8sPodPhase
+	metricK8sPodStatusReason                                metricK8sPodStatusReason
+	metricK8sReplicasetAvailable                            metricK8sReplicasetAvailable
+	metricK8sReplicasetDesired                              metricK8sReplicasetDesired
+	metricK8sReplicationControllerAvailable                 metricK8sReplicationControllerAvailable
+	metricK8sReplicationControllerDesired                   metricK8sReplicationControllerDesired
+	metricK8sResourceQuotaHardLimit                         metricK8sResourceQuotaHardLimit
+	metricK8sResourceQuotaUsed                              metricK8sResourceQuotaUsed
+	metricK8sStatefulsetCurrentPods                         metricK8sStatefulsetCurrentPods
+	metricK8sStatefulsetDesiredPods                         metricK8sStatefulsetDesiredPods
+	metricK8sStatefulsetReadyPods                           metricK8sStatefulsetReadyPods
+	metricK8sStatefulsetUpdatedPods                         metricK8sStatefulsetUpdatedPods
+	metricOpenshiftAppliedclusterquotaLimit                 metricOpenshiftAppliedclusterquotaLimit
+	metricOpenshiftAppliedclusterquotaUsed                  metricOpenshiftAppliedclusterquotaUsed
+	metricOpenshiftClusterquotaLimit                        metricOpenshiftClusterquotaLimit
+	metricOpenshiftClusterquotaUsed                         metricOpenshiftClusterquotaUsed
+	metricOpenshiftMachineconfigpoolDegradedMachineCount    metricOpenshiftMachineconfigpoolDegradedMachineCount
+	metricOpenshiftMachineconfigpoolMachineCount            metricOpenshiftMachineconfigpoolMachineCount
+	metricOpenshiftMachineconfigpoolReadyMachineCount       metricOpenshiftMachineconfigpoolReadyMachineCount
+	metricOpenshiftMachineconfigpoolUnavailableMachineCount metricOpenshiftMachineconfigpoolUnavailableMachineCount
+	metricOpenshiftMachineconfigpoolUpdatedMachineCount     metricOpenshiftMachineconfigpoolUpdatedMachineCount
 }
 
 // MetricBuilderOption applies changes to default metrics builder.
@@ -2699,51 +2974,56 @@ func NewMetricsBuilder(mbc MetricsBuilderConfig, settings receiver.Settings, opt
 		metricK8sContainerCPULimit:              newMetricK8sContainerCPULimit(mbc.Metrics.K8sContainerCPULimit),
 		metricK8sContainerCPURequest:            newMetricK8sContainerCPURequest(mbc.Metrics.K8sContainerCPURequest),
 		metricK8sContainerEphemeralstorageLimit: newMetricK8sContainerEphemeralstorageLimit(mbc.Metrics.K8sContainerEphemeralstorageLimit),
-		metricK8sContainerEphemeralstorageRequest: newMetricK8sContainerEphemeralstorageRequest(mbc.Metrics.K8sContainerEphemeralstorageRequest),
-		metricK8sContainerMemoryLimit:             newMetricK8sContainerMemoryLimit(mbc.Metrics.K8sContainerMemoryLimit),
-		metricK8sContainerMemoryRequest:           newMetricK8sContainerMemoryRequest(mbc.Metrics.K8sContainerMemoryRequest),
-		metricK8sContainerReady:                   newMetricK8sContainerReady(mbc.Metrics.K8sContainerReady),
-		metricK8sContainerRestarts:                newMetricK8sContainerRestarts(mbc.Metrics.K8sContainerRestarts),
-		metricK8sContainerStatusReason:            newMetricK8sContainerStatusReason(mbc.Metrics.K8sContainerStatusReason),
-		metricK8sContainerStatusState:             newMetricK8sContainerStatusState(mbc.Metrics.K8sContainerStatusState),
-		metricK8sContainerStorageLimit:            newMetricK8sContainerStorageLimit(mbc.Metrics.K8sContainerStorageLimit),
-		metricK8sContainerStorageRequest:          newMetricK8sContainerStorageRequest(mbc.Metrics.K8sContainerStorageRequest),
-		metricK8sCronjobActiveJobs:                newMetricK8sCronjobActiveJobs(mbc.Metrics.K8sCronjobActiveJobs),
-		metricK8sDaemonsetCurrentScheduledNodes:   newMetricK8sDaemonsetCurrentScheduledNodes(mbc.Metrics.K8sDaemonsetCurrentScheduledNodes),
-		metricK8sDaemonsetDesiredScheduledNodes:   newMetricK8sDaemonsetDesiredScheduledNodes(mbc.Metrics.K8sDaemonsetDesiredScheduledNodes),
-		metricK8sDaemonsetMisscheduledNodes:       newMetricK8sDaemonsetMisscheduledNodes(mbc.Metrics.K8sDaemonsetMisscheduledNodes),
-		metricK8sDaemonsetReadyNodes:              newMetricK8sDaemonsetReadyNodes(mbc.Metrics.K8sDaemonsetReadyNodes),
-		metricK8sDeploymentAvailable:              newMetricK8sDeploymentAvailable(mbc.Metrics.K8sDeploymentAvailable),
-		metricK8sDeploymentDesired:                newMetricK8sDeploymentDesired(mbc.Metrics.K8sDeploymentDesired),
-		metricK8sHpaCurrentReplicas:               newMetricK8sHpaCurrentReplicas(mbc.Metrics.K8sHpaCurrentReplicas),
-		metricK8sHpaDesiredReplicas:               newMetricK8sHpaDesiredReplicas(mbc.Metrics.K8sHpaDesiredReplicas),
-		metricK8sHpaMaxReplicas:                   newMetricK8sHpaMaxReplicas(mbc.Metrics.K8sHpaMaxReplicas),
-		metricK8sHpaMinReplicas:                   newMetricK8sHpaMinReplicas(mbc.Metrics.K8sHpaMinReplicas),
-		metricK8sJobActivePods:                    newMetricK8sJobActivePods(mbc.Metrics.K8sJobActivePods),
-		metricK8sJobDesiredSuccessfulPods:         newMetricK8sJobDesiredSuccessfulPods(mbc.Metrics.K8sJobDesiredSuccessfulPods),
-		metricK8sJobFailedPods:                    newMetricK8sJobFailedPods(mbc.Metrics.K8sJobFailedPods),
-		metricK8sJobMaxParallelPods:               newMetricK8sJobMaxParallelPods(mbc.Metrics.K8sJobMaxParallelPods),
-		metricK8sJobSuccessfulPods:                newMetricK8sJobSuccessfulPods(mbc.Metrics.K8sJobSuccessfulPods),
-		metricK8sNamespacePhase:                   newMetricK8sNamespacePhase(mbc.Metrics.K8sNamespacePhase),
-		metricK8sNodeCondition:                    newMetricK8sNodeCondition(mbc.Metrics.K8sNodeCondition),
-		metricK8sPodPhase:                         newMetricK8sPodPhase(mbc.Metrics.K8sPodPhase),
-		metricK8sPodStatusReason:                  newMetricK8sPodStatusReason(mbc.Metrics.K8sPodStatusReason),
-		metricK8sReplicasetAvailable:              newMetricK8sReplicasetAvailable(mbc.Metrics.K8sReplicasetAvailable),
-		metricK8sReplicasetDesired:                newMetricK8sReplicasetDesired(mbc.Metrics.K8sReplicasetDesired),
-		metricK8sReplicationControllerAvailable:   newMetricK8sReplicationControllerAvailable(mbc.Metrics.K8sReplicationControllerAvailable),
-		metricK8sReplicationControllerDesired:     newMetricK8sReplicationControllerDesired(mbc.Metrics.K8sReplicationControllerDesired),
-		metricK8sResourceQuotaHardLimit:           newMetricK8sResourceQuotaHardLimit(mbc.Metrics.K8sResourceQuotaHardLimit),
-		metricK8sResourceQuotaUsed:                newMetricK8sResourceQuotaUsed(mbc.Metrics.K8sResourceQuotaUsed),
-		metricK8sStatefulsetCurrentPods:           newMetricK8sStatefulsetCurrentPods(mbc.Metrics.K8sStatefulsetCurrentPods),
-		metricK8sStatefulsetDesiredPods:           newMetricK8sStatefulsetDesiredPods(mbc.Metrics.K8sStatefulsetDesiredPods),
-		metricK8sStatefulsetReadyPods:             newMetricK8sStatefulsetReadyPods(mbc.Metrics.K8sStatefulsetReadyPods),
-		metricK8sStatefulsetUpdatedPods:           newMetricK8sStatefulsetUpdatedPods(mbc.Metrics.K8sStatefulsetUpdatedPods),
-		metricOpenshiftAppliedclusterquotaLimit:   newMetricOpenshiftAppliedclusterquotaLimit(mbc.Metrics.OpenshiftAppliedclusterquotaLimit),
-		metricOpenshiftAppliedclusterquotaUsed:    newMetricOpenshiftAppliedclusterquotaUsed(mbc.Metrics.OpenshiftAppliedclusterquotaUsed),
-		metricOpenshiftClusterquotaLimit:          newMetricOpenshiftClusterquotaLimit(mbc.Metrics.OpenshiftClusterquotaLimit),
-		metricOpenshiftClusterquotaUsed:           newMetricOpenshiftClusterquotaUsed(mbc.Metrics.OpenshiftClusterquotaUsed),
-		resourceAttributeIncludeFilter:            make(map[string]filter.Filter),
-		resourceAttributeExcludeFilter:            make(map[string]filter.Filter),
+		metricK8sContainerEphemeralstorageRequest:               newMetricK8sContainerEphemeralstorageRequest(mbc.Metrics.K8sContainerEphemeralstorageRequest),
+		metricK8sContainerMemoryLimit:                           newMetricK8sContainerMemoryLimit(mbc.Metrics.K8sContainerMemoryLimit),
+		metricK8sContainerMemoryRequest:                         newMetricK8sContainerMemoryRequest(mbc.Metrics.K8sContainerMemoryRequest),
+		metricK8sContainerReady:                                 newMetricK8sContainerReady(mbc.Metrics.K8sContainerReady),
+		metricK8sContainerRestarts:                              newMetricK8sContainerRestarts(mbc.Metrics.K8sContainerRestarts),
+		metricK8sContainerStatusReason:                          newMetricK8sContainerStatusReason(mbc.Metrics.K8sContainerStatusReason),
+		metricK8sContainerStatusState:                           newMetricK8sContainerStatusState(mbc.Metrics.K8sContainerStatusState),
+		metricK8sContainerStorageLimit:                          newMetricK8sContainerStorageLimit(mbc.Metrics.K8sContainerStorageLimit),
+		metricK8sContainerStorageRequest:                        newMetricK8sContainerStorageRequest(mbc.Metrics.K8sContainerStorageRequest),
+		metricK8sCronjobActiveJobs:                              newMetricK8sCronjobActiveJobs(mbc.Metrics.K8sCronjobActiveJobs),
+		metricK8sDaemonsetCurrentScheduledNodes:                 newMetricK8sDaemonsetCurrentScheduledNodes(mbc.Metrics.K8sDaemonsetCurrentScheduledNodes),
+		metricK8sDaemonsetDesiredScheduledNodes:                 newMetricK8sDaemonsetDesiredScheduledNodes(mbc.Metrics.K8sDaemonsetDesiredScheduledNodes),
+		metricK8sDaemonsetMisscheduledNodes:                     newMetricK8sDaemonsetMisscheduledNodes(mbc.Metrics.K8sDaemonsetMisscheduledNodes),
+		metricK8sDaemonsetReadyNodes:                            newMetricK8sDaemonsetReadyNodes(mbc.Metrics.K8sDaemonsetReadyNodes),
+		metricK8sDeploymentAvailable:                            newMetricK8sDeploymentAvailable(mbc.Metrics.K8sDeploymentAvailable),
+		metricK8sDeploymentDesired:                              newMetricK8sDeploymentDesired(mbc.Metrics.K8sDeploymentDesired),
+		metricK8sHpaCurrentReplicas:                             newMetricK8sHpaCurrentReplicas(mbc.Metrics.K8sHpaCurrentReplicas),
+		metricK8sHpaDesiredReplicas:                             newMetricK8sHpaDesiredReplicas(mbc.Metrics.K8sHpaDesiredReplicas),
+		metricK8sHpaMaxReplicas:                                 newMetricK8sHpaMaxReplicas(mbc.Metrics.K8sHpaMaxReplicas),
+		metricK8sHpaMinReplicas:                                 newMetricK8sHpaMinReplicas(mbc.Metrics.K8sHpaMinReplicas),
+		metricK8sJobActivePods:                                  newMetricK8sJobActivePods(mbc.Metrics.K8sJobActivePods),
+		metricK8sJobDesiredSuccessfulPods:                       newMetricK8sJobDesiredSuccessfulPods(mbc.Metrics.K8sJobDesiredSuccessfulPods),
+		metricK8sJobFailedPods:                                  newMetricK8sJobFailedPods(mbc.Metrics.K8sJobFailedPods),
+		metricK8sJobMaxParallelPods:                             newMetricK8sJobMaxParallelPods(mbc.Metrics.K8sJobMaxParallelPods),
+		metricK8sJobSuccessfulPods:                              newMetricK8sJobSuccessfulPods(mbc.Metrics.K8sJobSuccessfulPods),
+		metricK8sNamespacePhase:                                 newMetricK8sNamespacePhase(mbc.Metrics.K8sNamespacePhase),
+		metricK8sNodeCondition:                                  newMetricK8sNodeCondition(mbc.Metrics.K8sNodeCondition),
+		metricK8sPodPhase:                                       newMetricK8sPodPhase(mbc.Metrics.K8sPodPhase),
+		metricK8sPodStatusReason:                                newMetricK8sPodStatusReason(mbc.Metrics.K8sPodStatusReason),
+		metricK8sReplicasetAvailable:                            newMetricK8sReplicasetAvailable(mbc.Metrics.K8sReplicasetAvailable),
+		metricK8sReplicasetDesired:                              newMetricK8sReplicasetDesired(mbc.Metrics.K8sReplicasetDesired),
+		metricK8sReplicationControllerAvailable:                 newMetricK8sReplicationControllerAvailable(mbc.Metrics.K8sReplicationControllerAvailable),
+		metricK8sReplicationControllerDesired:                   newMetricK8sReplicationControllerDesired(mbc.Metrics.K8sReplicationControllerDesired),
+		metricK8sResourceQuotaHardLimit:                         newMetricK8sResourceQuotaHardLimit(mbc.Metrics.K8sResourceQuotaHardLimit),
+		metricK8sResourceQuotaUsed:                              newMetricK8sResourceQuotaUsed(mbc.Metrics.K8sResourceQuotaUsed),
+		metricK8sStatefulsetCurrentPods:                         newMetricK8sStatefulsetCurrentPods(mbc.Metrics.K8sStatefulsetCurrentPods),
+		metricK8sStatefulsetDesiredPods:                         newMetricK8sStatefulsetDesiredPods(mbc.Metrics.K8sStatefulsetDesiredPods),
+		metricK8sStatefulsetReadyPods:                           newMetricK8sStatefulsetReadyPods(mbc.Metrics.K8sStatefulsetReadyPods),
+		metricK8sStatefulsetUpdatedPods:                         newMetricK8sStatefulsetUpdatedPods(mbc.Metrics.K8sStatefulsetUpdatedPods),
+		metricOpenshiftAppliedclusterquotaLimit:                 newMetricOpenshiftAppliedclusterquotaLimit(mbc.Metrics.OpenshiftAppliedclusterquotaLimit),
+		metricOpenshiftAppliedclusterquotaUsed:                  newMetricOpenshiftAppliedclusterquotaUsed(mbc.Metrics.OpenshiftAppliedclusterquotaUsed),
+		metricOpenshiftClusterquotaLimit:                        newMetricOpenshiftClusterquotaLimit(mbc.Metrics.OpenshiftClusterquotaLimit),
+		metricOpenshiftClusterquotaUsed:                         newMetricOpenshiftClusterquotaUsed(mbc.Metrics.OpenshiftClusterquotaUsed),
+		metricOpenshiftMachineconfigpoolDegradedMachineCount:    newMetricOpenshiftMachineconfigpoolDegradedMachineCount(mbc.Metrics.OpenshiftMachineconfigpoolDegradedMachineCount),
+		metricOpenshiftMachineconfigpoolMachineCount:            newMetricOpenshiftMachineconfigpoolMachineCount(mbc.Metrics.OpenshiftMachineconfigpoolMachineCount),
+		metricOpenshiftMachineconfigpoolReadyMachineCount:       newMetricOpenshiftMachineconfigpoolReadyMachineCount(mbc.Metrics.OpenshiftMachineconfigpoolReadyMachineCount),
+		metricOpenshiftMachineconfigpoolUnavailableMachineCount: newMetricOpenshiftMachineconfigpoolUnavailableMachineCount(mbc.Metrics.OpenshiftMachineconfigpoolUnavailableMachineCount),
+		metricOpenshiftMachineconfigpoolUpdatedMachineCount:     newMetricOpenshiftMachineconfigpoolUpdatedMachineCount(mbc.Metrics.OpenshiftMachineconfigpoolUpdatedMachineCount),
+		resourceAttributeIncludeFilter:                          make(map[string]filter.Filter),
+		resourceAttributeExcludeFilter:                          make(map[string]filter.Filter),
 	}
 	if mbc.ResourceAttributes.ContainerID.MetricsInclude != nil {
 		mb.resourceAttributeIncludeFilter["container.id"] = filter.CreateFilter(mbc.ResourceAttributes.ContainerID.MetricsInclude)
@@ -2973,6 +3253,24 @@ func NewMetricsBuilder(mbc MetricsBuilderConfig, settings receiver.Settings, opt
 	if mbc.ResourceAttributes.OpenshiftClusterquotaUID.MetricsExclude != nil {
 		mb.resourceAttributeExcludeFilter["openshift.clusterquota.uid"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftClusterquotaUID.MetricsExclude)
 	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolName.MetricsInclude != nil {
+		mb.resourceAttributeIncludeFilter["openshift.machineconfigpool.name"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolName.MetricsInclude)
+	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolName.MetricsExclude != nil {
+		mb.resourceAttributeExcludeFilter["openshift.machineconfigpool.name"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolName.MetricsExclude)
+	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolPaused.MetricsInclude != nil {
+		mb.resourceAttributeIncludeFilter["openshift.machineconfigpool.paused"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolPaused.MetricsInclude)
+	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolPaused.MetricsExclude != nil {
+		mb.resourceAttributeExcludeFilter["openshift.machineconfigpool.paused"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolPaused.MetricsExclude)
+	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolUID.MetricsInclude != nil {
+		mb.resourceAttributeIncludeFilter["openshift.machineconfigpool.uid"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolUID.MetricsInclude)
+	}
+	if mbc.ResourceAttributes.OpenshiftMachineconfigpoolUID.MetricsExclude != nil {
+		mb.resourceAttributeExcludeFilter["openshift.machineconfigpool.uid"] = filter.CreateFilter(mbc.ResourceAttributes.OpenshiftMachineconfigpoolUID.MetricsExclude)
+	}
 	if mbc.ResourceAttributes.OsDescription.MetricsInclude != nil {
 		mb.resourceAttributeIncludeFilter["os.description"] = filter.CreateFilter(mbc.ResourceAttributes.OsDescription.MetricsInclude)
 	}
@@ -3101,6 +3399,11 @@ func (mb *MetricsBuilder) EmitForResource(options ...ResourceMetricsOption) {
 	mb.metricOpenshiftAppliedclusterquotaUsed.emit(ils.Metrics())
 	mb.metricOpenshiftClusterquotaLimit.emit(ils.Metrics())
 	mb.metricOpenshiftClusterquotaUsed.emit(ils.Metrics())
+	mb.metricOpenshiftMachineconfigpoolDegradedMachineCount.emit(ils.Metrics())
+	mb.metricOpenshiftMachineconfigpoolMachineCount.emit(ils.Metrics())
+	mb.metricOpenshiftMachineconfigpoolReadyMachineCount.emit(ils.Metrics())
+	mb.metricOpenshiftMachineconfigpoolUnavailableMachineCount.emit(ils.Metrics())
+	mb.metricOpenshiftMachineconfigpoolUpdatedMachineCount.emit(ils.Metrics())
 
 	for _, op := range options {
 		op.apply(rm)
@@ -3360,6 +3663,31 @@ func (mb *MetricsBuilder) RecordOpenshiftClusterquotaLimitDataPoint(ts pcommon.T
 // RecordOpenshiftClusterquotaUsedDataPoint adds a data point to openshift.clusterquota.used metric.
 func (mb *MetricsBuilder) RecordOpenshiftClusterquotaUsedDataPoint(ts pcommon.Timestamp, val int64, resourceAttributeValue string) {
 	mb.metricOpenshiftClusterquotaUsed.recordDataPoint(mb.startTime, ts, val, resourceAttributeValue)
+}
+
+// RecordOpenshiftMachineconfigpoolDegradedMachineCountDataPoint adds a data point to openshift.machineconfigpool.degraded_machine_count metric.
+func (mb *MetricsBuilder) RecordOpenshiftMachineconfigpoolDegradedMachineCountDataPoint(ts pcommon.Timestamp, val int64) {
+	mb.metricOpenshiftMachineconfigpoolDegradedMachineCount.recordDataPoint(mb.startTime, ts, val)
+}
+
+// RecordOpenshiftMachineconfigpoolMachineCountDataPoint adds a data point to openshift.machineconfigpool.machine_count metric.
+func (mb *MetricsBuilder) RecordOpenshiftMachineconfigpoolMachineCountDataPoint(ts pcommon.Timestamp, val int64) {
+	mb.metricOpenshiftMachineconfigpoolMachineCount.recordDataPoint(mb.startTime, ts, val)
+}
+
+// RecordOpenshiftMachineconfigpoolReadyMachineCountDataPoint adds a data point to openshift.machineconfigpool.ready_machine_count metric.
+func (mb *MetricsBuilder) RecordOpenshiftMachineconfigpoolReadyMachineCountDataPoint(ts pcommon.Timestamp, val int64) {
+	mb.metricOpenshiftMachineconfigpoolReadyMachineCount.recordDataPoint(mb.startTime, ts, val)
+}
+
+// RecordOpenshiftMachineconfigpoolUnavailableMachineCountDataPoint adds a data point to openshift.machineconfigpool.unavailable_machine_count metric.
+func (mb *MetricsBuilder) RecordOpenshiftMachineconfigpoolUnavailableMachineCountDataPoint(ts pcommon.Timestamp, val int64) {
+	mb.metricOpenshiftMachineconfigpoolUnavailableMachineCount.recordDataPoint(mb.startTime, ts, val)
+}
+
+// RecordOpenshiftMachineconfigpoolUpdatedMachineCountDataPoint adds a data point to openshift.machineconfigpool.updated_machine_count metric.
+func (mb *MetricsBuilder) RecordOpenshiftMachineconfigpoolUpdatedMachineCountDataPoint(ts pcommon.Timestamp, val int64) {
+	mb.metricOpenshiftMachineconfigpoolUpdatedMachineCount.recordDataPoint(mb.startTime, ts, val)
 }
 
 // Reset resets metrics builder to its initial state. It should be used when external metrics source is restarted,

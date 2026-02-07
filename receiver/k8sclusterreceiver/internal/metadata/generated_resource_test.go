@@ -51,6 +51,9 @@ func TestResourceBuilder(t *testing.T) {
 			rb.SetK8sStatefulsetUID("k8s.statefulset.uid-val")
 			rb.SetOpenshiftClusterquotaName("openshift.clusterquota.name-val")
 			rb.SetOpenshiftClusterquotaUID("openshift.clusterquota.uid-val")
+			rb.SetOpenshiftMachineconfigpoolName("openshift.machineconfigpool.name-val")
+			rb.SetOpenshiftMachineconfigpoolPaused(true)
+			rb.SetOpenshiftMachineconfigpoolUID("openshift.machineconfigpool.uid-val")
 			rb.SetOsDescription("os.description-val")
 			rb.SetOsType("os.type-val")
 
@@ -59,9 +62,9 @@ func TestResourceBuilder(t *testing.T) {
 
 			switch tt {
 			case "default":
-				assert.Equal(t, 30, res.Attributes().Len())
+				assert.Equal(t, 32, res.Attributes().Len())
 			case "all_set":
-				assert.Equal(t, 40, res.Attributes().Len())
+				assert.Equal(t, 43, res.Attributes().Len())
 			case "none_set":
 				assert.Equal(t, 0, res.Attributes().Len())
 				return
@@ -258,6 +261,21 @@ func TestResourceBuilder(t *testing.T) {
 			assert.True(t, ok)
 			if ok {
 				assert.Equal(t, "openshift.clusterquota.uid-val", val.Str())
+			}
+			val, ok = res.Attributes().Get("openshift.machineconfigpool.name")
+			assert.True(t, ok)
+			if ok {
+				assert.Equal(t, "openshift.machineconfigpool.name-val", val.Str())
+			}
+			val, ok = res.Attributes().Get("openshift.machineconfigpool.paused")
+			assert.Equal(t, tt == "all_set", ok)
+			if ok {
+				assert.Equal(t, true, val.Bool())
+			}
+			val, ok = res.Attributes().Get("openshift.machineconfigpool.uid")
+			assert.True(t, ok)
+			if ok {
+				assert.Equal(t, "openshift.machineconfigpool.uid-val", val.Str())
 			}
 			val, ok = res.Attributes().Get("os.description")
 			assert.Equal(t, tt == "all_set", ok)

@@ -287,6 +287,27 @@ func (rb *ResourceBuilder) SetOpenshiftClusterquotaUID(val string) {
 	}
 }
 
+// SetOpenshiftMachineconfigpoolName sets provided value as "openshift.machineconfigpool.name" attribute.
+func (rb *ResourceBuilder) SetOpenshiftMachineconfigpoolName(val string) {
+	if rb.config.OpenshiftMachineconfigpoolName.Enabled {
+		rb.res.Attributes().PutStr("openshift.machineconfigpool.name", val)
+	}
+}
+
+// SetOpenshiftMachineconfigpoolPaused sets provided value as "openshift.machineconfigpool.paused" attribute.
+func (rb *ResourceBuilder) SetOpenshiftMachineconfigpoolPaused(val bool) {
+	if rb.config.OpenshiftMachineconfigpoolPaused.Enabled {
+		rb.res.Attributes().PutBool("openshift.machineconfigpool.paused", val)
+	}
+}
+
+// SetOpenshiftMachineconfigpoolUID sets provided value as "openshift.machineconfigpool.uid" attribute.
+func (rb *ResourceBuilder) SetOpenshiftMachineconfigpoolUID(val string) {
+	if rb.config.OpenshiftMachineconfigpoolUID.Enabled {
+		rb.res.Attributes().PutStr("openshift.machineconfigpool.uid", val)
+	}
+}
+
 // SetOsDescription sets provided value as "os.description" attribute.
 func (rb *ResourceBuilder) SetOsDescription(val string) {
 	if rb.config.OsDescription.Enabled {
